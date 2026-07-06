@@ -36,6 +36,10 @@
                 <span class="tab-num">02</span>
                 <span class="tab-text">Titanic Dataset EDA</span>
             </button>
+            <button class="tab-btn" data-target="task3-section" id="tab-task3">
+                <span class="tab-num">03</span>
+                <span class="tab-text">Decision Tree Classifier</span>
+            </button>
         </nav>
 
         <!-- Main Content Area -->
@@ -293,6 +297,136 @@
                         <div class="viz-info">
                             <h4>Fare Distribution vs Survival</h4>
                             <p class="viz-summary">Boxplot tracking ticket price and survival outcome.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TASK 3 SECTION ================= -->
+            <section id="task3-section" class="tab-content">
+                <div class="intro-card glass-panel">
+                    <div class="card-badge">Task Overview</div>
+                    <h2>Bank Customer Purchase Prediction</h2>
+                    <p class="project-desc">
+                        Building a Decision Tree Classifier to predict whether a customer will subscribe to a term deposit based on demographic (job, education, marital status) and behavioral (call duration, previous campaign success, economic indicators) data.
+                    </p>
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Primary Source</span>
+                            <span class="meta-value">UCI Bank Marketing Dataset</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Total Records</span>
+                            <span class="meta-value">41,188 rows</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Model Accuracy</span>
+                            <span class="meta-value accent-text">91.85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-green">91.85%</span>
+                        <span class="stat-lbl">Model Accuracy</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-blue">67.77%</span>
+                        <span class="stat-lbl">Precision Score</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-orange">52.80%</span>
+                        <span class="stat-lbl">Recall Score</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-purple">59.36%</span>
+                        <span class="stat-lbl">F1-Score</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Predictor Tool -->
+                <div class="interactive-tool-panel glass-panel">
+                    <div class="tool-header">
+                        <h3>Interactive Term Deposit Purchase Predictor</h3>
+                        <p>Simulate customer profiles to predict subscription likelihood based on the trained Decision Tree classification rules.</p>
+                    </div>
+                    <div class="tool-controls">
+                        <div class="control-group">
+                            <label for="duration-select">Last Call Duration</label>
+                            <select id="duration-select" class="form-select">
+                                <option value="short">Short Contact (<= 3 mins)</option>
+                                <option value="medium">Medium Contact (3 - 8 mins)</option>
+                                <option value="long">Long Contact (> 8 mins)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="econ-select">Economic Environment (Employment indicator)</label>
+                            <select id="econ-select" class="form-select">
+                                <option value="stable">Stable / Growing (high employment index)</option>
+                                <option value="uncertain">Uncertain / Declining (low employment index)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="poutcome-select">Previous Marketing Outcome</label>
+                            <select id="poutcome-select" class="form-select">
+                                <option value="nonexistent">No Previous Contact</option>
+                                <option value="failure">Previous Contact Failed</option>
+                                <option value="success">Previous Contact Succeeded</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="tool-result">
+                        <div class="gauge-wrap">
+                            <div class="gauge-fill" id="tree-gauge-bar" style="width: 15%;"></div>
+                            <span class="gauge-label" id="tree-result-rate-text">15.00%</span>
+                        </div>
+                        <div class="result-desc" id="tree-result-desc-text">
+                            A prediction of the likelihood that this customer will subscribe.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h3>Model Evaluation Visuals</h3>
+                    <p>Click on any visualization to inspect the decision details.</p>
+                </div>
+
+                <div class="viz-grid">
+                    <!-- Plot 1 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_confusion_matrix.png', 'Confusion Matrix Heatmap', 'The model accurately identifies no-subscription (negative class) with extremely high precision. True negatives: 7080, True positives: 490.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/01_confusion_matrix.png" alt="Confusion Matrix">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Confusion Matrix</h4>
+                            <p class="viz-summary">Heatmap showing correct vs incorrect model classifications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_feature_importances.png', 'Top 10 Feature Importances', 'Identifies the most crucial decision factors. Last call duration is the leading factor, followed by economic indicators (nr.employed, euribor3m) and previous success.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/02_feature_importances.png" alt="Feature Importances">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Feature Importances</h4>
+                            <p class="viz-summary">The relative importance value of each input feature in the Decision Tree.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 3 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_decision_tree_structure.png', 'Pruned Decision Tree Structure', 'A graphical representation of the root branches showing split criteria. The root splits on last call duration, demonstrating its high discriminative power.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/03_decision_tree_structure.png" alt="Decision Tree Structure">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Decision Tree Structure Diagram</h4>
+                            <p class="viz-summary">Pruned classification structure detailing decision splits and Gini impurity values.</p>
                         </div>
                     </div>
                 </div>

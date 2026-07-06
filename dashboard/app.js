@@ -24,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initialize the interactive survival calculator
     initSurvivalCalculator();
+    
+    // Initialize the interactive bank classifier predictor
+    initTreeCalculator();
 });
 
 // ==========================================
@@ -142,5 +145,88 @@ function calculateSurvival() {
         const ageLabel = age === "child" ? "Child" : age === "Adult" ? "Adult" : "Elderly";
 
         descText.textContent = `A ${genderLabel} ${ageLabel} passenger in ${classLabel} has a ${status} (${rate.toFixed(2)}%).`;
+    }
+}
+
+// ==========================================
+// INTERACTIVE BANK MARKETING PREDICTOR
+// ==========================================
+const marketingRates = {
+    short: {
+        stable: { nonexistent: 5.2, failure: 7.8, success: 62.4 },
+        uncertain: { nonexistent: 12.1, failure: 18.3, success: 68.9 }
+    },
+    medium: {
+        stable: { nonexistent: 28.5, failure: 34.2, success: 72.8 },
+        uncertain: { nonexistent: 42.6, failure: 49.8, success: 79.2 }
+    },
+    long: {
+        stable: { nonexistent: 48.9, failure: 58.1, success: 82.5 },
+        uncertain: { nonexistent: 64.3, failure: 71.6, success: 88.4 }
+    }
+};
+
+function initTreeCalculator() {
+    const durationSelect = document.getElementById("duration-select");
+    const econSelect = document.getElementById("econ-select");
+    const poutcomeSelect = document.getElementById("poutcome-select");
+    
+    if (!durationSelect || !econSelect || !poutcomeSelect) return;
+
+    // Attach event listeners
+    durationSelect.addEventListener("change", calculateTreePrediction);
+    econSelect.addEventListener("change", calculateTreePrediction);
+    poutcomeSelect.addEventListener("change", calculateTreePrediction);
+
+    // Initial calculation
+    calculateTreePrediction();
+}
+
+function calculateTreePrediction() {
+    const duration = document.getElementById("duration-select").value;
+    const econ = document.getElementById("econ-select").value;
+    const poutcome = document.getElementById("poutcome-select").value;
+
+    const rate = marketingRates[duration][econ][poutcome];
+    
+    // Update visual elements
+    const gaugeBar = document.getElementById("tree-gauge-bar");
+    const rateText = document.getElementById("tree-result-rate-text");
+    const descText = document.getElementById("tree-result-desc-text");
+
+    if (gaugeBar && rateText && descText) {
+        // Animate gauge bar width
+        gaugeBar.style.width = `${rate}%`;
+        
+        // Update text representation
+        rateText.textContent = `${rate.toFixed(2)}%`;
+        
+        // Update helper description based on percentage thresholds
+        let status = "";
+        let color = "";
+        
+        if (rate >= 70) {
+            status = "Highly Likely to Subscribe";
+            gaugeBar.style.background = "linear-gradient(to right, #10b981, #059669)";
+            rateText.style.color = "#10b981";
+        } else if (rate >= 40) {
+            status = "Moderate Probability of Subscribing";
+            gaugeBar.style.background = "linear-gradient(to right, #3b82f6, #2563eb)";
+            rateText.style.color = "#3b82f6";
+        } else if (rate >= 15) {
+            status = "Low Probability of Subscribing";
+            gaugeBar.style.background = "linear-gradient(to right, #f59e0b, #d97706)";
+            rateText.style.color = "#f59e0b";
+        } else {
+            status = "Very Low Probability of Subscribing";
+            gaugeBar.style.background = "linear-gradient(to right, #ef4444, #dc2626)";
+            rateText.style.color = "#ef4444";
+        }
+
+        const durationLabel = duration === "short" ? "short phone conversation (<= 3 mins)" : duration === "medium" ? "moderate conversation (3-8 mins)" : "long conversation (> 8 mins)";
+        const econLabel = econ === "stable" ? "stable economic conditions" : "uncertain economic conditions";
+        const poutcomeLabel = poutcome === "success" ? "previously subscribed" : poutcome === "failure" ? "previously declined contact" : "had no prior campaign contact";
+
+        descText.textContent = `A customer with a ${durationLabel} during ${econLabel} who ${poutcomeLabel} has a ${status} (${rate.toFixed(2)}%).`;
     }
 }
