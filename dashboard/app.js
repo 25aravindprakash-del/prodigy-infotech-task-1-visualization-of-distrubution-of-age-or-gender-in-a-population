@@ -27,6 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // Initialize the interactive bank classifier predictor
     initTreeCalculator();
+    
+    // Initialize the interactive brand sentiment explorer
+    initSentimentExplorer();
 });
 
 // ==========================================
@@ -228,5 +231,123 @@ function calculateTreePrediction() {
         const poutcomeLabel = poutcome === "success" ? "previously subscribed" : poutcome === "failure" ? "previously declined contact" : "had no prior campaign contact";
 
         descText.textContent = `A customer with a ${durationLabel} during ${econLabel} who ${poutcomeLabel} has a ${status} (${rate.toFixed(2)}%).`;
+    }
+}
+
+// ==========================================
+// INTERACTIVE BRAND SENTIMENT EXPLORER
+// ==========================================
+const brandSentimentData = {
+    Microsoft: {
+        rates: { positive: 30.2, negative: 38.5, neutral: 31.3 },
+        tweets: {
+            Positive: "Really excited about the new Microsoft Surface Laptop. The performance looks incredible!",
+            Negative: "Windows update crashed my PC in the middle of my work. So frustrating.",
+            Neutral: "Microsoft is hosting their annual developer conference next week."
+        }
+    },
+    Google: {
+        rates: { positive: 28.1, negative: 34.2, neutral: 37.7 },
+        tweets: {
+            Positive: "Google Translate is a lifesaver when traveling abroad. Extremely accurate!",
+            Negative: "Google search results have been filled with so many sponsored ads lately, it's hard to find organic content.",
+            Neutral: "Google announced a new update for Android systems today."
+        }
+    },
+    "PlayStation5(PS5)": {
+        rates: { positive: 45.4, negative: 24.8, neutral: 29.8 },
+        tweets: {
+            Positive: "Just played Spider-Man 2 on PS5 and the loading speeds are absolutely mindblowing!",
+            Negative: "PS5 console has been overheating during long sessions. Wish the cooling was better.",
+            Neutral: "Sony released a new system software update for the PlayStation 5."
+        }
+    },
+    Fortnite: {
+        rates: { positive: 36.5, negative: 39.8, neutral: 23.7 },
+        tweets: {
+            Positive: "The new Fortnite season is amazing! Love the new map additions and crossovers.",
+            Negative: "The weapon balancing in Fortnite right now is completely broken. Unplayable.",
+            Neutral: "Fortnite servers are undergoing scheduled maintenance for the next few hours."
+        }
+    },
+    AssassinsCreed: {
+        rates: { positive: 64.10, negative: 12.0, neutral: 23.9 },
+        tweets: {
+            Positive: "Assassins Creed Valhalla has one of the most beautiful open worlds I have ever explored.",
+            Negative: "So many bugs in the new Assassin's Creed game. It ruined my immersion completely.",
+            Neutral: "Ubisoft shared new concept art for the upcoming Assassin's Creed title."
+        }
+    },
+    MaddenNFL: {
+        rates: { positive: 12.08, negative: 71.92, neutral: 16.0 },
+        tweets: {
+            Positive: "Madden NFL graphics this year look more realistic than ever before.",
+            Negative: "Madden NFL is literally the same game copy-pasted every single year with the same bugs. What a scam.",
+            Neutral: "EA released the official player ratings for Madden NFL this week."
+        }
+    }
+};
+
+function initSentimentExplorer() {
+    const brandSelect = document.getElementById("brand-select");
+    const sentimentFilter = document.getElementById("sentiment-filter");
+    
+    if (!brandSelect || !sentimentFilter) return;
+
+    // Attach event listeners
+    brandSelect.addEventListener("change", updateSentimentExplorer);
+    sentimentFilter.addEventListener("change", updateSentimentExplorer);
+
+    // Initial calculation
+    updateSentimentExplorer();
+}
+
+function updateSentimentExplorer() {
+    const brand = document.getElementById("brand-select").value;
+    const sentiment = document.getElementById("sentiment-filter").value;
+
+    const brandData = brandSentimentData[brand];
+    if (!brandData) return;
+
+    // Update progress bars
+    const posValText = document.getElementById("brand-pos-val");
+    const posFill = document.getElementById("brand-pos-fill");
+    const negValText = document.getElementById("brand-neg-val");
+    const negFill = document.getElementById("brand-neg-fill");
+    const neuValText = document.getElementById("brand-neu-val");
+    const neuFill = document.getElementById("brand-neu-fill");
+
+    if (posValText && posFill && negValText && negFill && neuValText && neuFill) {
+        posValText.textContent = `${brandData.rates.positive.toFixed(1)}%`;
+        posFill.style.width = `${brandData.rates.positive}%`;
+
+        negValText.textContent = `${brandData.rates.negative.toFixed(1)}%`;
+        negFill.style.width = `${brandData.rates.negative}%`;
+
+        neuValText.textContent = `${brandData.rates.neutral.toFixed(1)}%`;
+        neuFill.style.width = `${brandData.rates.neutral}%`;
+    }
+
+    // Update tweet box
+    const tweetText = document.getElementById("sample-tweet-text");
+    const tweetIndicator = document.getElementById("tweet-status-indicator");
+    const tweetLabel = document.getElementById("tweet-status-label");
+
+    if (tweetText && tweetIndicator && tweetLabel) {
+        // Update tweet description text
+        tweetText.textContent = `"${brandData.tweets[sentiment]}"`;
+
+        // Update indicator styles
+        tweetLabel.textContent = `${sentiment} Tweet`;
+        if (sentiment === "Positive") {
+            tweetIndicator.style.background = "#2ecc71";
+            tweetLabel.style.color = "#2ecc71";
+        } else if (sentiment === "Negative") {
+            tweetIndicator.style.background = "#e74c3c";
+            tweetLabel.style.color = "#e74c3c";
+        } else {
+            tweetIndicator.style.background = "#3498db";
+            tweetLabel.style.color = "#3498db";
+        }
     }
 }

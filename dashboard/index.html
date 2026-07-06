@@ -40,6 +40,10 @@
                 <span class="tab-num">03</span>
                 <span class="tab-text">Decision Tree Classifier</span>
             </button>
+            <button class="tab-btn" data-target="task4-section" id="tab-task4">
+                <span class="tab-num">04</span>
+                <span class="tab-text">Twitter Sentiment Analysis</span>
+            </button>
         </nav>
 
         <!-- Main Content Area -->
@@ -427,6 +431,161 @@
                         <div class="viz-info">
                             <h4>Decision Tree Structure Diagram</h4>
                             <p class="viz-summary">Pruned classification structure detailing decision splits and Gini impurity values.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TASK 4 SECTION ================= -->
+            <section id="task4-section" class="tab-content">
+                <div class="intro-card glass-panel">
+                    <div class="card-badge">Task Overview</div>
+                    <h2>Social Media Brand Sentiment Analysis</h2>
+                    <p class="project-desc">
+                        Analyzing and visualizing sentiment patterns in Twitter data to gauge public opinion, brand perception, and consumer attitudes towards major tech and gaming brands.
+                    </p>
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Primary Source</span>
+                            <span class="meta-value">Kaggle Twitter Entity Dataset</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Tweets Analyzed</span>
+                            <span class="meta-value">71,656 Cleaned Tweets</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Most Positive Brand</span>
+                            <span class="meta-value accent-text">Assassin's Creed (64.1%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-green">27.51%</span>
+                        <span class="stat-lbl">Positive Tweets</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-red">30.28%</span>
+                        <span class="stat-lbl">Negative Tweets</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-blue">24.71%</span>
+                        <span class="stat-lbl">Neutral Tweets</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-orange">17.50%</span>
+                        <span class="stat-lbl">Irrelevant Tweets</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Brand Sentiment Explorer -->
+                <div class="interactive-tool-panel glass-panel">
+                    <div class="tool-header">
+                        <h3>Interactive Brand Sentiment Explorer</h3>
+                        <p>Select a brand to view its sentiment distribution and read actual customer sample tweets from the cleaned social dataset.</p>
+                    </div>
+                    <div class="tool-controls">
+                        <div class="control-group">
+                            <label for="brand-select">Select Brand / Entity</label>
+                            <select id="brand-select" class="form-select">
+                                <option value="Microsoft">Microsoft (Tech)</option>
+                                <option value="Google">Google (Tech)</option>
+                                <option value="PlayStation5(PS5)">PlayStation 5 (Console)</option>
+                                <option value="Fortnite">Fortnite (Gaming)</option>
+                                <option value="AssassinsCreed">Assassin's Creed (Gaming)</option>
+                                <option value="MaddenNFL">Madden NFL (Gaming)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="sentiment-filter">Filter Sample Tweets</label>
+                            <select id="sentiment-filter" class="form-select">
+                                <option value="Positive">Positive Tweets</option>
+                                <option value="Negative">Negative Tweets</option>
+                                <option value="Neutral">Neutral Tweets</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Sentiment Bar Chart Widget -->
+                    <div class="tool-result">
+                        <div class="sentiment-bars-container" style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem;">
+                            <div class="sentiment-bar-item">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
+                                    <span>Positive Sentiment</span>
+                                    <span id="brand-pos-val">0%</span>
+                                </div>
+                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-pos-fill" style="width: 0%; background: #2ecc71;"></div></div>
+                            </div>
+                            <div class="sentiment-bar-item">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
+                                    <span>Negative Sentiment</span>
+                                    <span id="brand-neg-val">0%</span>
+                                </div>
+                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-neg-fill" style="width: 0%; background: #e74c3c;"></div></div>
+                            </div>
+                            <div class="sentiment-bar-item">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
+                                    <span>Neutral Sentiment</span>
+                                    <span id="brand-neu-val">0%</span>
+                                </div>
+                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-neu-fill" style="width: 0%; background: #3498db;"></div></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sample Tweet Box -->
+                        <div class="tweet-box-wrap" style="width: 100%; max-width: 600px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.05);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <div style="width: 10px; height: 10px; border-radius: 50%;" id="tweet-status-indicator"></div>
+                                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; color: var(--text-secondary);" id="tweet-status-label">Positive Tweet</span>
+                            </div>
+                            <p id="sample-tweet-text" style="font-style: italic; font-size: 0.95rem; color: #fff; line-height: 1.5; min-height: 48px;">
+                                Loading brand tweet...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h3>Visual Analysis Plots</h3>
+                    <p>Click on any visualization to inspect the sentiment details.</p>
+                </div>
+
+                <div class="viz-grid">
+                    <!-- Plot 1 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_overall_sentiment.png', 'Overall Twitter Sentiment Distribution', 'A bar chart documenting the total count for each sentiment category. Negative sentiment represents the largest portion (~30.28%) followed closely by positive (~27.51%).')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/01_overall_sentiment.png" alt="Overall Sentiment Distribution">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Overall Sentiment Distribution</h4>
+                            <p class="viz-summary">Bar chart showing the absolute totals for positive, negative, neutral, and irrelevant tweets.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_entity_sentiment_breakdown.png', 'Top Mentioned Entity Sentiment Stacked Bar Plot', 'Stacked bar charts displaying the volume of positive, negative, neutral, and irrelevant comments for the top 5 most discussed entities in the database.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/02_entity_sentiment_breakdown.png" alt="Entity Sentiment Breakdown">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Top Entities Sentiment Breakdown</h4>
+                            <p class="viz-summary">A stacked bar chart showing the composition of customer opinions for the top 5 brands.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 3 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_brand_sentiment_comparison.png', 'Sentiment Comparison (Tech vs Gaming)', 'Side-by-side bar chart detailing the direct comparison of Google, Microsoft, Fortnite, and PlayStation 5.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/03_brand_sentiment_comparison.png" alt="Brand Sentiment Comparison">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Brand Sentiment Comparison</h4>
+                            <p class="viz-summary">Categorized bar chart showing the comparative sentiment spread of tech and gaming giants.</p>
                         </div>
                     </div>
                 </div>
