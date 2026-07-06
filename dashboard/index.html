@@ -3,46 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prodigy InfoTech - Data Science Portfolio</title>
+    <title>Data Science Portfolio | Analytics & Machine Learning</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Main Style sheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Background Gradients -->
-    <div class="bg-gradient bg-grad-1"></div>
-    <div class="bg-gradient bg-grad-2"></div>
+    <!-- Subtle Grid Background -->
+    <div class="grid-overlay"></div>
 
     <div class="app-container">
-        <!-- Header -->
+        <!-- Minimal Header -->
         <header class="main-header">
-            <div class="header-logo">
-                <span class="logo-badge">PRODIGY</span>
-                <h1>Data Science Internship</h1>
+            <div class="header-top">
+                <span class="portfolio-meta">PORTFOLIO / DATA SCIENCE</span>
+                <span class="portfolio-date">UPDATED JULY 2026</span>
             </div>
-            <div class="header-subtitle">Interactive Tasks Dashboard</div>
+            <div class="header-main">
+                <h1>Analytics & Machine Learning Projects</h1>
+                <p>A collection of data cleaning, exploratory analysis, and predictive modeling projects.</p>
+            </div>
         </header>
 
         <!-- Navigation Tabs -->
         <nav class="nav-tabs">
             <button class="tab-btn active" data-target="task1-section" id="tab-task1">
                 <span class="tab-num">01</span>
-                <span class="tab-text">Population Distribution</span>
+                <span class="tab-text">Global Population</span>
             </button>
             <button class="tab-btn" data-target="task2-section" id="tab-task2">
                 <span class="tab-num">02</span>
-                <span class="tab-text">Titanic Dataset EDA</span>
+                <span class="tab-text">Titanic Demographics</span>
             </button>
             <button class="tab-btn" data-target="task3-section" id="tab-task3">
                 <span class="tab-num">03</span>
-                <span class="tab-text">Decision Tree Classifier</span>
+                <span class="tab-text">Marketing Predictor</span>
             </button>
             <button class="tab-btn" data-target="task4-section" id="tab-task4">
                 <span class="tab-num">04</span>
-                <span class="tab-text">Twitter Sentiment Analysis</span>
+                <span class="tab-text">Sentiment Analysis</span>
             </button>
         </nav>
 
@@ -50,91 +52,98 @@
         <main class="main-content">
             <!-- ================= TASK 1 SECTION ================= -->
             <section id="task1-section" class="tab-content active">
-                <div class="intro-card glass-panel">
-                    <div class="card-badge">Task Overview</div>
-                    <h2>World Population Distribution</h2>
-                    <p class="project-desc">
-                        Creating bar charts and histograms to visualize the distribution of a categorical or continuous variable, such as the distribution of ages or genders in a population.
-                    </p>
-                    <div class="meta-grid">
-                        <div class="meta-item">
-                            <span class="meta-label">Dataset Source</span>
-                            <span class="meta-value">World Bank</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Total Countries</span>
-                            <span class="meta-value">217 Countries & Regions</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Primary Tooling</span>
-                            <span class="meta-value">Python, Pandas, Seaborn</span>
+                <div class="project-hero">
+                    <div class="hero-left">
+                        <span class="project-tag">PROJECT 01</span>
+                        <h2>World Population Distribution & Trends</h2>
+                        <p class="project-desc">
+                            Analyzing demographic distributions using World Bank datasets. This project focuses on continuous distribution visualization, regional aggregations, and historical growth modeling.
+                        </p>
+                        <div class="meta-list font-mono">
+                            <div class="meta-item">
+                                <span class="meta-label">SOURCE</span>
+                                <span class="meta-value">World Bank Group</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">NATIONS</span>
+                                <span class="meta-value">217 Economies</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">STACK</span>
+                                <span class="meta-value">Pandas, Matplotlib, Seaborn</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="section-title-wrap">
-                    <h3>Visual Explorations</h3>
-                    <p>Click on any visualization to learn about its insights.</p>
+                <div class="section-divider">
+                    <h3>Visual Findings</h3>
+                    <span class="divider-line"></span>
                 </div>
 
                 <div class="viz-grid">
                     <!-- Plot 1 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_countries_by_region.png', 'Distribution of Countries by Region', 'Shows the count of countries grouped by geographic regions. Europe & Central Asia and Sub-Saharan Africa lead in the total number of distinct economies in the World Bank database.')">
+                    <div class="viz-card" onclick="openLightbox('assets/01_countries_by_region.png', 'Countries by Region', 'Distribution of individual countries grouped by World Bank regions. Sub-Saharan Africa and Europe & Central Asia represent the largest groups of distinct economies.')">
                         <div class="viz-image-wrap">
                             <img src="assets/01_countries_by_region.png" alt="Countries by Region">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Countries by Region</h4>
-                            <p class="viz-summary">Distribution of individual countries grouped by world regions.</p>
+                            <div class="viz-meta font-mono">DISTRIBUTION / CATEGORICAL</div>
+                            <h4>Regional Country Density</h4>
+                            <p class="viz-summary">Categorical breakdown showing the volume of distinct economies across global regions.</p>
                         </div>
                     </div>
 
                     <!-- Plot 2 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_population_histogram.png', 'World Population Distribution Histogram', 'A log-scale distribution histogram displaying the population ranges of countries in 2024. Most countries have populations clustered under 50 million, with a few outliers.')">
+                    <div class="viz-card" onclick="openLightbox('assets/02_population_histogram.png', 'World Population Distribution Histogram', 'A log-scale continuous distribution histogram of national populations. Most countries have populations clustered under 50 million, with a steep decay curve.')">
                         <div class="viz-image-wrap">
                             <img src="assets/02_population_histogram.png" alt="Population Distribution">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Population Distribution Histogram</h4>
-                            <p class="viz-summary">A continuous variable histogram showing global population spreads in 2024.</p>
+                            <div class="viz-meta font-mono">DISTRIBUTION / CONTINUOUS</div>
+                            <h4>National Population Spread</h4>
+                            <p class="viz-summary">Continuous distribution of world populations utilizing a logarithmic frequency scale.</p>
                         </div>
                     </div>
 
                     <!-- Plot 3 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_top_countries.png', 'Top 10 Most Populous Countries', 'Highlights the 10 most populated nations in 2024. India and China lead by a massive margin, exceeding 1.4 billion people each.')">
+                    <div class="viz-card" onclick="openLightbox('assets/03_top_countries.png', 'Top 10 Most Populous Countries', 'Highlights the 10 most populated nations in 2024. India and China lead by a massive margin, exceeding 1.4 billion people each.')">
                         <div class="viz-image-wrap">
                             <img src="assets/03_top_countries.png" alt="Top Countries">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Top 10 Most Populous Countries</h4>
-                            <p class="viz-summary">Bar chart showing the absolute leaders in world population in 2024.</p>
+                            <div class="viz-meta font-mono">RANKING / BAR CHART</div>
+                            <h4>Most Populous Countries (2024)</h4>
+                            <p class="viz-summary">Absolute comparison of the largest national population centers globally.</p>
                         </div>
                     </div>
 
                     <!-- Plot 4 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/04_income_group_population.png', 'Population Distribution by Income Group', 'Aggregates global population by World Bank income levels. Middle-income groups (Lower-Middle and Upper-Middle) represent the largest portion of the human population.')">
+                    <div class="viz-card" onclick="openLightbox('assets/04_income_group_population.png', 'Population Distribution by Income Group', 'Aggregates global population by World Bank income levels. Middle-income groups (Lower-Middle and Upper-Middle) represent the largest portion of the human population.')">
                         <div class="viz-image-wrap">
                             <img src="assets/04_income_group_population.png" alt="Income Group Distribution">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Income Group Distribution</h4>
-                            <p class="viz-summary">Categorical breakdown of population distribution across income classifications.</p>
+                            <div class="viz-meta font-mono">SEGMENTATION / BARS</div>
+                            <h4>Income Class Aggregation</h4>
+                            <p class="viz-summary">Analysis of population size relative to macroeconomic development classes.</p>
                         </div>
                     </div>
 
                     <!-- Plot 5 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/05_world_population_growth.png', 'World Population Growth Trend (1960-2024)', 'Line chart documenting the steady rise of the global population from ~3 billion in 1960 to over 8 billion by 2024.')">
+                    <div class="viz-card" onclick="openLightbox('assets/05_world_population_growth.png', 'World Population Growth Trend (1960-2024)', 'Line chart documenting the steady rise of the global population from ~3 billion in 1960 to over 8 billion by 2024.')">
                         <div class="viz-image-wrap">
                             <img src="assets/05_world_population_growth.png" alt="Population Growth">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Global Population Growth Trend</h4>
-                            <p class="viz-summary">Historical growth curve from 1960 to 2024.</p>
+                            <div class="viz-meta font-mono">TIME SERIES / LINE</div>
+                            <h4>Historical Growth Curve</h4>
+                            <p class="viz-summary">A 64-year historical line plot capturing global population trajectories.</p>
                         </div>
                     </div>
                 </div>
@@ -142,165 +151,179 @@
 
             <!-- ================= TASK 2 SECTION ================= -->
             <section id="task2-section" class="tab-content">
-                <div class="intro-card glass-panel">
-                    <div class="card-badge">Task Overview</div>
-                    <h2>Titanic Data Cleaning & Exploratory Analysis</h2>
-                    <p class="project-desc">
-                        Cleaning the Titanic raw dataset by identifying and handling missing values, standardizing columns, and performing comprehensive EDA to reveal survival factors.
-                    </p>
-                    <div class="meta-grid">
-                        <div class="meta-item">
-                            <span class="meta-label">Primary Source</span>
-                            <span class="meta-value">Kaggle Titanic Dataset</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Cleaning Action</span>
-                            <span class="meta-value">100% Imputed / Formatted</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Overall Survival Rate</span>
-                            <span class="meta-value accent-text">38.38%</span>
+                <div class="project-hero">
+                    <div class="hero-left">
+                        <span class="project-tag">PROJECT 02</span>
+                        <h2>Titanic Passenger Survival Analysis</h2>
+                        <p class="project-desc">
+                            Cleaning structural inconsistencies, imputing missing data, and performing exploratory data analysis to evaluate demographic and socioeconomic factors influencing passenger survival rates.
+                        </p>
+                        <div class="meta-list font-mono">
+                            <div class="meta-item">
+                                <span class="meta-label">DATASET</span>
+                                <span class="meta-value">Kaggle Titanic Corpus</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">CLEANING</span>
+                                <span class="meta-value">100% Imputed / Validated</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">SURVIVED</span>
+                                <span class="meta-value text-blue">38.38% Overall</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Stats Cards -->
-                <div class="stats-row">
-                    <div class="stat-card glass-panel">
-                        <span class="stat-val text-green">74.2%</span>
-                        <span class="stat-lbl">Female Survival Rate</span>
+                <!-- Stats Blocks -->
+                <div class="stats-row font-mono">
+                    <div class="stat-card">
+                        <span class="stat-lbl">FEMALE SURVIVAL</span>
+                        <span class="stat-val text-green">74.20%</span>
                     </div>
-                    <div class="stat-card glass-panel">
-                        <span class="stat-val text-red">18.9%</span>
-                        <span class="stat-lbl">Male Survival Rate</span>
+                    <div class="stat-card">
+                        <span class="stat-lbl">MALE SURVIVAL</span>
+                        <span class="stat-val text-red">18.89%</span>
                     </div>
-                    <div class="stat-card glass-panel">
-                        <span class="stat-val text-blue">63.0%</span>
-                        <span class="stat-lbl">Class 1 Survival Rate</span>
+                    <div class="stat-card">
+                        <span class="stat-lbl">FIRST CLASS (P1)</span>
+                        <span class="stat-val text-blue">62.96%</span>
                     </div>
-                    <div class="stat-card glass-panel">
-                        <span class="stat-val text-orange">24.2%</span>
-                        <span class="stat-lbl">Class 3 Survival Rate</span>
+                    <div class="stat-card">
+                        <span class="stat-lbl">THIRD CLASS (P3)</span>
+                        <span class="stat-val text-orange">24.24%</span>
                     </div>
                 </div>
 
                 <!-- Interactive Predictor Tool -->
-                <div class="interactive-tool-panel glass-panel">
+                <div class="interactive-tool-panel">
                     <div class="tool-header">
-                        <h3>Interactive Survival Rate Estimator</h3>
-                        <p>Select different profiles to calculate the survival likelihood based on historical patterns in the dataset.</p>
+                        <span class="tool-tag font-mono">MODEL SIMULATION</span>
+                        <h3>Demographic Survival Predictor</h3>
+                        <p>Calculate statistical survival probability based on historical distributions in the cleaned dataset.</p>
                     </div>
-                    <div class="tool-controls">
-                        <div class="control-group">
-                            <label for="pclass-select">Passenger Class (Socioeconomic Status)</label>
-                            <select id="pclass-select" class="form-select">
-                                <option value="1">1st Class (Upper Class)</option>
-                                <option value="2">2nd Class (Middle Class)</option>
-                                <option value="3">3rd Class (Lower/Working Class)</option>
-                            </select>
+                    <div class="tool-body">
+                        <div class="tool-controls">
+                            <div class="control-group">
+                                <label for="pclass-select">Ticket Class</label>
+                                <select id="pclass-select" class="form-select">
+                                    <option value="1">First Class (Upper socioeconomic status)</option>
+                                    <option value="2">Second Class (Middle status)</option>
+                                    <option value="3">Third Class (Lower status)</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="gender-select">Gender</label>
+                                <select id="gender-select" class="form-select">
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="age-select">Age Group</label>
+                                <select id="age-select" class="form-select">
+                                    <option value="child">Child (0 - 14 years)</option>
+                                    <option value="adult">Adult (15 - 59 years)</option>
+                                    <option value="elderly">Elderly (60+ years)</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="control-group">
-                            <label for="gender-select">Gender</label>
-                            <select id="gender-select" class="form-select">
-                                <option value="female">Female</option>
-                                <option value="male">Male</option>
-                            </select>
-                        </div>
-                        <div class="control-group">
-                            <label for="age-select">Age Bracket</label>
-                            <select id="age-select" class="form-select">
-                                <option value="child">Child (0 - 14 years)</option>
-                                <option value="adult">Adult (15 - 59 years)</option>
-                                <option value="elderly">Elderly (60+ years)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="tool-result">
-                        <div class="gauge-wrap">
-                            <div class="gauge-fill" id="gauge-bar" style="width: 74%;"></div>
-                            <span class="gauge-label" id="result-rate-text">74.20%</span>
-                        </div>
-                        <div class="result-desc" id="result-desc-text">
-                            A female passenger in 1st Class has a high survival rate based on the data.
+                        <div class="tool-result">
+                            <div class="gauge-header font-mono">
+                                <span>PROBABILITY</span>
+                                <span id="result-rate-text" class="text-green">74.20%</span>
+                            </div>
+                            <div class="gauge-wrap">
+                                <div class="gauge-fill" id="gauge-bar" style="width: 74%;"></div>
+                            </div>
+                            <p class="result-desc" id="result-desc-text">
+                                A female passenger in 1st Class has a high survival rate based on the data.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="section-title-wrap">
-                    <h3>Visual Explorations</h3>
-                    <p>Click on any visualization to learn about its insights.</p>
+                <div class="section-divider">
+                    <h3>Visual Findings</h3>
+                    <span class="divider-line"></span>
                 </div>
 
                 <div class="viz-grid">
                     <!-- Plot 1 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_survival_distribution.png', 'Passenger Survival Distribution', 'Shows the total counts of passengers who died vs survived in the training dataset (549 died vs 342 survived).')">
+                    <div class="viz-card" onclick="openLightbox('assets/01_survival_distribution.png', 'Passenger Survival Distribution', 'Shows the total counts of passengers who died vs survived in the training dataset (549 died vs 342 survived).')">
                         <div class="viz-image-wrap">
                             <img src="assets/01_survival_distribution.png" alt="Survival Distribution">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Survival Distribution</h4>
-                            <p class="viz-summary">The overall survival vs mortality counts.</p>
+                            <div class="viz-meta font-mono">COUNT / BINARY</div>
+                            <h4>Survival Count Distribution</h4>
+                            <p class="viz-summary">Visualizing absolute numbers of survivors versus casualties.</p>
                         </div>
                     </div>
 
                     <!-- Plot 2 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_survival_by_gender.png', 'Survival Count by Gender', 'Highlights the stark difference in survival: 233 out of 314 females survived (~74.2%), compared to only 109 out of 577 males (~18.9%).')">
+                    <div class="viz-card" onclick="openLightbox('assets/02_survival_by_gender.png', 'Survival Count by Gender', 'Highlights the stark difference in survival: 233 out of 314 females survived (~74.2%), compared to only 109 out of 577 males (~18.9%).')">
                         <div class="viz-image-wrap">
                             <img src="assets/02_survival_by_gender.png" alt="Survival by Gender">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Survival by Gender</h4>
-                            <p class="viz-summary">Demonstrates the strong correlation between passenger gender and survival.</p>
+                            <div class="viz-meta font-mono">SEGMENTATION / GENDER</div>
+                            <h4>Gender Survival Split</h4>
+                            <p class="viz-summary">Analysis illustrating gender preference in survival outcomes.</p>
                         </div>
                     </div>
 
                     <!-- Plot 3 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_survival_by_class.png', 'Survival Count by Passenger Class', 'Shows class-based survival rates: First-class passengers had priority, with a 63% survival rate, while Third-class suffered heavily with only a 24.2% survival rate.')">
+                    <div class="viz-card" onclick="openLightbox('assets/03_survival_by_class.png', 'Survival Count by Passenger Class', 'Shows class-based survival rates: First-class passengers had priority, with a 63% survival rate, while Third-class suffered heavily with only a 24.2% survival rate.')">
                         <div class="viz-image-wrap">
                             <img src="assets/03_survival_by_class.png" alt="Survival by Class">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Survival by Passenger Class</h4>
-                            <p class="viz-summary">Analyses survival based on ticket class (Socioeconomic status).</p>
+                            <div class="viz-meta font-mono">SEGMENTATION / CLASS</div>
+                            <h4>Socioeconomic Class Survival</h4>
+                            <p class="viz-summary">How ticket tier and class assignment affected survival rates.</p>
                         </div>
                     </div>
 
                     <!-- Plot 4 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/04_age_distribution.png', 'Age Distribution by Survival Status', 'This density plot details how age bands fared. Young children (0-5 years) show peaks in survival, while adults aged 18-35 experienced high mortality rates.')">
+                    <div class="viz-card" onclick="openLightbox('assets/04_age_distribution.png', 'Age Distribution by Survival Status', 'This density plot details how age bands fared. Young children (0-5 years) show peaks in survival, while adults aged 18-35 experienced high mortality rates.')">
                         <div class="viz-image-wrap">
                             <img src="assets/04_age_distribution.png" alt="Age Distribution">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Age Distribution & Survival Density</h4>
-                            <p class="viz-summary">Density histogram detailing survival rates across age distributions.</p>
+                            <div class="viz-meta font-mono">DENSITY / HISTOGRAM</div>
+                            <h4>Survival Density by Age</h4>
+                            <p class="viz-summary">Tracking distribution curves of age groups relative to survival.</p>
                         </div>
                     </div>
 
                     <!-- Plot 5 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/05_correlation_heatmap.png', 'Correlation Heatmap', 'Calculates pairwise Pearson correlation. Note the negative correlation between Pclass and Survived (-0.34), showing that higher numerical class values (3rd Class) led to lower survival rates.')">
+                    <div class="viz-card" onclick="openLightbox('assets/05_correlation_heatmap.png', 'Correlation Heatmap', 'Calculates pairwise Pearson correlation. Note the negative correlation between Pclass and Survived (-0.34), showing that higher numerical class values (3rd Class) led to lower survival rates.')">
                         <div class="viz-image-wrap">
                             <img src="assets/05_correlation_heatmap.png" alt="Correlation Heatmap">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Numerical Correlation Matrix</h4>
-                            <p class="viz-summary">A correlation heatmap showing relationships between numerical variables.</p>
+                            <div class="viz-meta font-mono">MATRIX / HEATMAP</div>
+                            <h4>Feature Correlation Matrix</h4>
+                            <p class="viz-summary">Heatmap calculating relationships between numeric data fields.</p>
                         </div>
                     </div>
 
                     <!-- Plot 6 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/06_fare_vs_survival.png', 'Fare Distribution Boxplot', 'Boxplot indicating that survived passengers, on average, paid higher fares than those who did not survive.')">
+                    <div class="viz-card" onclick="openLightbox('assets/06_fare_vs_survival.png', 'Fare Distribution Boxplot', 'Boxplot indicating that survived passengers, on average, paid higher fares than those who did not survive.')">
                         <div class="viz-image-wrap">
                             <img src="assets/06_fare_vs_survival.png" alt="Fare vs Survival">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
+                            <div class="viz-meta font-mono">BOXPLOT / OUTLIERS</div>
                             <h4>Fare Distribution vs Survival</h4>
-                            <p class="viz-summary">Boxplot tracking ticket price and survival outcome.</p>
+                            <p class="viz-summary">Tracking price ticket spreads and their relative survival values.</p>
                         </div>
                     </div>
                 </div>
@@ -308,129 +331,140 @@
 
             <!-- ================= TASK 3 SECTION ================= -->
             <section id="task3-section" class="tab-content">
-                <div class="intro-card glass-panel">
-                    <div class="card-badge">Task Overview</div>
-                    <h2>Bank Customer Purchase Prediction</h2>
-                    <p class="project-desc">
-                        Building a Decision Tree Classifier to predict whether a customer will subscribe to a term deposit based on demographic (job, education, marital status) and behavioral (call duration, previous campaign success, economic indicators) data.
-                    </p>
-                    <div class="meta-grid">
-                        <div class="meta-item">
-                            <span class="meta-label">Primary Source</span>
-                            <span class="meta-value">UCI Bank Marketing Dataset</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Total Records</span>
-                            <span class="meta-value">41,188 rows</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Model Accuracy</span>
-                            <span class="meta-value accent-text">91.85%</span>
+                <div class="project-hero">
+                    <div class="hero-left">
+                        <span class="project-tag">PROJECT 03</span>
+                        <h2>Direct Marketing Subscription Classifier</h2>
+                        <p class="project-desc">
+                            Developing a Decision Tree Classifier to analyze demographic and telemarketing contact variables, mapping out optimal decision paths for term deposit signups.
+                        </p>
+                        <div class="meta-list font-mono">
+                            <div class="meta-item">
+                                <span class="meta-label">CLASSIFIER</span>
+                                <span class="meta-value">Decision Tree (CART)</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">ACCURACY</span>
+                                <span class="meta-value text-green">91.85% Test Set</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">RECORDS</span>
+                                <span class="meta-value">41,188 Client Files</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Stats Cards -->
-                <div class="stats-row">
-                    <div class="stat-card glass-panel">
+                <!-- Stats Blocks -->
+                <div class="stats-row font-mono">
+                    <div class="stat-card">
+                        <span class="stat-lbl">MODEL ACCURACY</span>
                         <span class="stat-val text-green">91.85%</span>
-                        <span class="stat-lbl">Model Accuracy</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">PRECISION SCORE</span>
                         <span class="stat-val text-blue">67.77%</span>
-                        <span class="stat-lbl">Precision Score</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">RECALL SCORE</span>
                         <span class="stat-val text-orange">52.80%</span>
-                        <span class="stat-lbl">Recall Score</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">F1 MEASURE</span>
                         <span class="stat-val text-purple">59.36%</span>
-                        <span class="stat-lbl">F1-Score</span>
                     </div>
                 </div>
 
                 <!-- Interactive Predictor Tool -->
-                <div class="interactive-tool-panel glass-panel">
+                <div class="interactive-tool-panel">
                     <div class="tool-header">
-                        <h3>Interactive Term Deposit Purchase Predictor</h3>
-                        <p>Simulate customer profiles to predict subscription likelihood based on the trained Decision Tree classification rules.</p>
+                        <span class="tool-tag font-mono">SIMULATION MATRIX</span>
+                        <h3>Conversion Predictor</h3>
+                        <p>Simulate client telemarketing profiles to predict term deposit subscription success using tree decision splits.</p>
                     </div>
-                    <div class="tool-controls">
-                        <div class="control-group">
-                            <label for="duration-select">Last Call Duration</label>
-                            <select id="duration-select" class="form-select">
-                                <option value="short">Short Contact (<= 3 mins)</option>
-                                <option value="medium">Medium Contact (3 - 8 mins)</option>
-                                <option value="long">Long Contact (> 8 mins)</option>
-                            </select>
+                    <div class="tool-body">
+                        <div class="tool-controls">
+                            <div class="control-group">
+                                <label for="duration-select">Last Call Duration</label>
+                                <select id="duration-select" class="form-select">
+                                    <option value="short">Short Contact (<= 3 minutes)</option>
+                                    <option value="medium">Medium Contact (3 - 8 minutes)</option>
+                                    <option value="long">Long Contact (> 8 minutes)</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="econ-select">Macroeconomic Environment</label>
+                                <select id="econ-select" class="form-select">
+                                    <option value="stable">Stable / Expansion (positive employment trend)</option>
+                                    <option value="uncertain">Contracting / Low Employment Index</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="poutcome-select">Previous Campaign Success</label>
+                                <select id="poutcome-select" class="form-select">
+                                    <option value="nonexistent">No prior contact</option>
+                                    <option value="failure">Prior contact failed</option>
+                                    <option value="success">Prior contact subscribed</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="control-group">
-                            <label for="econ-select">Economic Environment (Employment indicator)</label>
-                            <select id="econ-select" class="form-select">
-                                <option value="stable">Stable / Growing (high employment index)</option>
-                                <option value="uncertain">Uncertain / Declining (low employment index)</option>
-                            </select>
-                        </div>
-                        <div class="control-group">
-                            <label for="poutcome-select">Previous Marketing Outcome</label>
-                            <select id="poutcome-select" class="form-select">
-                                <option value="nonexistent">No Previous Contact</option>
-                                <option value="failure">Previous Contact Failed</option>
-                                <option value="success">Previous Contact Succeeded</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="tool-result">
-                        <div class="gauge-wrap">
-                            <div class="gauge-fill" id="tree-gauge-bar" style="width: 15%;"></div>
-                            <span class="gauge-label" id="tree-result-rate-text">15.00%</span>
-                        </div>
-                        <div class="result-desc" id="tree-result-desc-text">
-                            A prediction of the likelihood that this customer will subscribe.
+                        <div class="tool-result">
+                            <div class="gauge-header font-mono">
+                                <span>PROBABILITY</span>
+                                <span id="tree-result-rate-text" class="text-orange">15.00%</span>
+                            </div>
+                            <div class="gauge-wrap">
+                                <div class="gauge-fill" id="tree-gauge-bar" style="width: 15%;"></div>
+                            </div>
+                            <p class="result-desc" id="tree-result-desc-text">
+                                A prediction of the likelihood that this customer will subscribe.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="section-title-wrap">
-                    <h3>Model Evaluation Visuals</h3>
-                    <p>Click on any visualization to inspect the decision details.</p>
+                <div class="section-divider">
+                    <h3>Model Evaluation</h3>
+                    <span class="divider-line"></span>
                 </div>
 
                 <div class="viz-grid">
                     <!-- Plot 1 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_confusion_matrix.png', 'Confusion Matrix Heatmap', 'The model accurately identifies no-subscription (negative class) with extremely high precision. True negatives: 7080, True positives: 490.')">
+                    <div class="viz-card" onclick="openLightbox('assets/01_confusion_matrix.png', 'Confusion Matrix Heatmap', 'The model accurately identifies no-subscription (negative class) with extremely high precision. True negatives: 7080, True positives: 490.')">
                         <div class="viz-image-wrap">
                             <img src="assets/01_confusion_matrix.png" alt="Confusion Matrix">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
+                            <div class="viz-meta font-mono">EVALUATION / MATRIX</div>
                             <h4>Confusion Matrix</h4>
-                            <p class="viz-summary">Heatmap showing correct vs incorrect model classifications.</p>
+                            <p class="viz-summary">Assessing actual vs predicted class outcomes for telemarketing clients.</p>
                         </div>
                     </div>
 
                     <!-- Plot 2 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_feature_importances.png', 'Top 10 Feature Importances', 'Identifies the most crucial decision factors. Last call duration is the leading factor, followed by economic indicators (nr.employed, euribor3m) and previous success.')">
+                    <div class="viz-card" onclick="openLightbox('assets/02_feature_importances.png', 'Top 10 Feature Importances', 'Identifies the most crucial decision factors. Last call duration is the leading factor, followed by economic indicators (nr.employed, euribor3m) and previous success.')">
                         <div class="viz-image-wrap">
                             <img src="assets/02_feature_importances.png" alt="Feature Importances">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Feature Importances</h4>
-                            <p class="viz-summary">The relative importance value of each input feature in the Decision Tree.</p>
+                            <div class="viz-meta font-mono">FEATURES / IMPORTANCE</div>
+                            <h4>Predictive Feature Importance</h4>
+                            <p class="viz-summary">Bar plot ranking features based on Gini split improvements.</p>
                         </div>
                     </div>
 
                     <!-- Plot 3 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_decision_tree_structure.png', 'Pruned Decision Tree Structure', 'A graphical representation of the root branches showing split criteria. The root splits on last call duration, demonstrating its high discriminative power.')">
+                    <div class="viz-card" onclick="openLightbox('assets/03_decision_tree_structure.png', 'Pruned Decision Tree Structure', 'A graphical representation of the root branches showing split criteria. The root splits on last call duration, demonstrating its high discriminative power.')">
                         <div class="viz-image-wrap">
                             <img src="assets/03_decision_tree_structure.png" alt="Decision Tree Structure">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Decision Tree Structure Diagram</h4>
-                            <p class="viz-summary">Pruned classification structure detailing decision splits and Gini impurity values.</p>
+                            <div class="viz-meta font-mono">TREE LAYOUT / ARCHITECTURE</div>
+                            <h4>Decision Tree Path Diagram</h4>
+                            <p class="viz-summary">Pruned graphical flowchart representation of classification decisions.</p>
                         </div>
                     </div>
                 </div>
@@ -438,154 +472,162 @@
 
             <!-- ================= TASK 4 SECTION ================= -->
             <section id="task4-section" class="tab-content">
-                <div class="intro-card glass-panel">
-                    <div class="card-badge">Task Overview</div>
-                    <h2>Social Media Brand Sentiment Analysis</h2>
-                    <p class="project-desc">
-                        Analyzing and visualizing sentiment patterns in Twitter data to gauge public opinion, brand perception, and consumer attitudes towards major tech and gaming brands.
-                    </p>
-                    <div class="meta-grid">
-                        <div class="meta-item">
-                            <span class="meta-label">Primary Source</span>
-                            <span class="meta-value">Kaggle Twitter Entity Dataset</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Tweets Analyzed</span>
-                            <span class="meta-value">71,656 Cleaned Tweets</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Most Positive Brand</span>
-                            <span class="meta-value accent-text">Assassin's Creed (64.1%)</span>
+                <div class="project-hero">
+                    <div class="hero-left">
+                        <span class="project-tag">PROJECT 04</span>
+                        <h2>Twitter Entity Sentiment Analysis</h2>
+                        <p class="project-desc">
+                            Analyzing large-scale social media mentions and comment fields to capture public opinions, sentiments, and community reactions directed towards major tech and gaming brands.
+                        </p>
+                        <div class="meta-list font-mono">
+                            <div class="meta-item">
+                                <span class="meta-label">DATABASE</span>
+                                <span class="meta-value">71,656 Cleaned Mentions</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">NEGATIVE</span>
+                                <span class="meta-value text-red">30.28% Average</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">POSITIVE</span>
+                                <span class="meta-value text-green">27.51% Average</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Stats Cards -->
-                <div class="stats-row">
-                    <div class="stat-card glass-panel">
+                <!-- Stats Blocks -->
+                <div class="stats-row font-mono">
+                    <div class="stat-card">
+                        <span class="stat-lbl">POSITIVE FEEDBACK</span>
                         <span class="stat-val text-green">27.51%</span>
-                        <span class="stat-lbl">Positive Tweets</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">NEGATIVE FEEDBACK</span>
                         <span class="stat-val text-red">30.28%</span>
-                        <span class="stat-lbl">Negative Tweets</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">NEUTRAL STATS</span>
                         <span class="stat-val text-blue">24.71%</span>
-                        <span class="stat-lbl">Neutral Tweets</span>
                     </div>
-                    <div class="stat-card glass-panel">
+                    <div class="stat-card">
+                        <span class="stat-lbl">IRRELEVANT NOISE</span>
                         <span class="stat-val text-orange">17.50%</span>
-                        <span class="stat-lbl">Irrelevant Tweets</span>
                     </div>
                 </div>
 
                 <!-- Interactive Brand Sentiment Explorer -->
-                <div class="interactive-tool-panel glass-panel">
+                <div class="interactive-tool-panel">
                     <div class="tool-header">
-                        <h3>Interactive Brand Sentiment Explorer</h3>
-                        <p>Select a brand to view its sentiment distribution and read actual customer sample tweets from the cleaned social dataset.</p>
+                        <span class="tool-tag font-mono">DATA DEEP-DIVE</span>
+                        <h3>Brand Sentiment Explorer</h3>
+                        <p>Explore sentiment metrics and sample comments for individual tech and gaming entities.</p>
                     </div>
-                    <div class="tool-controls">
-                        <div class="control-group">
-                            <label for="brand-select">Select Brand / Entity</label>
-                            <select id="brand-select" class="form-select">
-                                <option value="Microsoft">Microsoft (Tech)</option>
-                                <option value="Google">Google (Tech)</option>
-                                <option value="PlayStation5(PS5)">PlayStation 5 (Console)</option>
-                                <option value="Fortnite">Fortnite (Gaming)</option>
-                                <option value="AssassinsCreed">Assassin's Creed (Gaming)</option>
-                                <option value="MaddenNFL">Madden NFL (Gaming)</option>
-                            </select>
-                        </div>
-                        <div class="control-group">
-                            <label for="sentiment-filter">Filter Sample Tweets</label>
-                            <select id="sentiment-filter" class="form-select">
-                                <option value="Positive">Positive Tweets</option>
-                                <option value="Negative">Negative Tweets</option>
-                                <option value="Neutral">Neutral Tweets</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <!-- Sentiment Bar Chart Widget -->
-                    <div class="tool-result">
-                        <div class="sentiment-bars-container" style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem;">
-                            <div class="sentiment-bar-item">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
-                                    <span>Positive Sentiment</span>
-                                    <span id="brand-pos-val">0%</span>
-                                </div>
-                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-pos-fill" style="width: 0%; background: #2ecc71;"></div></div>
+                    <div class="tool-body">
+                        <div class="tool-controls">
+                            <div class="control-group">
+                                <label for="brand-select">Brand / Entity</label>
+                                <select id="brand-select" class="form-select">
+                                    <option value="Microsoft">Microsoft (Tech)</option>
+                                    <option value="Google">Google (Tech)</option>
+                                    <option value="PlayStation5(PS5)">PlayStation 5 (Console)</option>
+                                    <option value="Fortnite">Fortnite (Gaming)</option>
+                                    <option value="AssassinsCreed">Assassin's Creed (Gaming)</option>
+                                    <option value="MaddenNFL">Madden NFL (Gaming)</option>
+                                </select>
                             </div>
-                            <div class="sentiment-bar-item">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
-                                    <span>Negative Sentiment</span>
-                                    <span id="brand-neg-val">0%</span>
-                                </div>
-                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-neg-fill" style="width: 0%; background: #e74c3c;"></div></div>
-                            </div>
-                            <div class="sentiment-bar-item">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">
-                                    <span>Neutral Sentiment</span>
-                                    <span id="brand-neu-val">0%</span>
-                                </div>
-                                <div class="gauge-wrap" style="height: 12px;"><div class="gauge-fill" id="brand-neu-fill" style="width: 0%; background: #3498db;"></div></div>
+                            <div class="control-group">
+                                <label for="sentiment-filter">Comment Sentiment Category</label>
+                                <select id="sentiment-filter" class="form-select">
+                                    <option value="Positive">Positive Mentions</option>
+                                    <option value="Negative">Negative Mentions</option>
+                                    <option value="Neutral">Neutral Mentions</option>
+                                </select>
                             </div>
                         </div>
                         
-                        <!-- Sample Tweet Box -->
-                        <div class="tweet-box-wrap" style="width: 100%; max-width: 600px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.05);">
-                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                                <div style="width: 10px; height: 10px; border-radius: 50%;" id="tweet-status-indicator"></div>
-                                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; color: var(--text-secondary);" id="tweet-status-label">Positive Tweet</span>
+                        <div class="tool-result flex-col">
+                            <!-- Sentiment Bar Chart Widget -->
+                            <div class="sentiment-bars-container font-mono">
+                                <div class="sentiment-bar-item">
+                                    <div class="bar-lbl-row">
+                                        <span>POSITIVE</span>
+                                        <span id="brand-pos-val">0%</span>
+                                    </div>
+                                    <div class="gauge-wrap mini-gauge"><div class="gauge-fill" id="brand-pos-fill" style="width: 0%; background: #2ecc71;"></div></div>
+                                </div>
+                                <div class="sentiment-bar-item">
+                                    <div class="bar-lbl-row">
+                                        <span>NEGATIVE</span>
+                                        <span id="brand-neg-val">0%</span>
+                                    </div>
+                                    <div class="gauge-wrap mini-gauge"><div class="gauge-fill" id="brand-neg-fill" style="width: 0%; background: #e74c3c;"></div></div>
+                                </div>
+                                <div class="sentiment-bar-item">
+                                    <div class="bar-lbl-row">
+                                        <span>NEUTRAL</span>
+                                        <span id="brand-neu-val">0%</span>
+                                    </div>
+                                    <div class="gauge-wrap mini-gauge"><div class="gauge-fill" id="brand-neu-fill" style="width: 0%; background: #3498db;"></div></div>
+                                </div>
                             </div>
-                            <p id="sample-tweet-text" style="font-style: italic; font-size: 0.95rem; color: #fff; line-height: 1.5; min-height: 48px;">
-                                Loading brand tweet...
-                            </p>
+                            
+                            <!-- Sample Tweet Box -->
+                            <div class="tweet-box-wrap">
+                                <div class="tweet-header-row font-mono">
+                                    <div class="tweet-status-indicator" id="tweet-status-indicator"></div>
+                                    <span id="tweet-status-label">Positive Tweet</span>
+                                </div>
+                                <p id="sample-tweet-text">
+                                    Loading brand tweet...
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="section-title-wrap">
-                    <h3>Visual Analysis Plots</h3>
-                    <p>Click on any visualization to inspect the sentiment details.</p>
+                <div class="section-divider">
+                    <h3>Visual Findings</h3>
+                    <span class="divider-line"></span>
                 </div>
 
                 <div class="viz-grid">
                     <!-- Plot 1 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_overall_sentiment.png', 'Overall Twitter Sentiment Distribution', 'A bar chart documenting the total count for each sentiment category. Negative sentiment represents the largest portion (~30.28%) followed closely by positive (~27.51%).')">
+                    <div class="viz-card" onclick="openLightbox('assets/01_overall_sentiment.png', 'Overall Twitter Sentiment Distribution', 'A bar chart documenting the total count for each sentiment category. Negative sentiment represents the largest portion (~30.28%) followed closely by positive (~27.51%).')">
                         <div class="viz-image-wrap">
                             <img src="assets/01_overall_sentiment.png" alt="Overall Sentiment Distribution">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Overall Sentiment Distribution</h4>
-                            <p class="viz-summary">Bar chart showing the absolute totals for positive, negative, neutral, and irrelevant tweets.</p>
+                            <div class="viz-meta font-mono">TOTALS / DISTRIBUTION</div>
+                            <h4>Global Sentiment Proportions</h4>
+                            <p class="viz-summary">Distribution plot mapping absolute totals across all analyzed text items.</p>
                         </div>
                     </div>
 
                     <!-- Plot 2 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_entity_sentiment_breakdown.png', 'Top Mentioned Entity Sentiment Stacked Bar Plot', 'Stacked bar charts displaying the volume of positive, negative, neutral, and irrelevant comments for the top 5 most discussed entities in the database.')">
+                    <div class="viz-card" onclick="openLightbox('assets/02_entity_sentiment_breakdown.png', 'Top Mentioned Entity Sentiment Stacked Bar Plot', 'Stacked bar charts displaying the volume of positive, negative, neutral, and irrelevant comments for the top 5 most discussed entities in the database.')">
                         <div class="viz-image-wrap">
                             <img src="assets/02_entity_sentiment_breakdown.png" alt="Entity Sentiment Breakdown">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Top Entities Sentiment Breakdown</h4>
-                            <p class="viz-summary">A stacked bar chart showing the composition of customer opinions for the top 5 brands.</p>
+                            <div class="viz-meta font-mono">SEGMENTATION / STACKED</div>
+                            <h4>Top Entities Share</h4>
+                            <p class="viz-summary">A stacked bar chart comparing sentiment ratios for the top 5 brands.</p>
                         </div>
                     </div>
 
                     <!-- Plot 3 -->
-                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_brand_sentiment_comparison.png', 'Sentiment Comparison (Tech vs Gaming)', 'Side-by-side bar chart detailing the direct comparison of Google, Microsoft, Fortnite, and PlayStation 5.')">
+                    <div class="viz-card" onclick="openLightbox('assets/03_brand_sentiment_comparison.png', 'Sentiment Comparison (Tech vs Gaming)', 'Side-by-side bar chart detailing the direct comparison of Google, Microsoft, Fortnite, and PlayStation 5.')">
                         <div class="viz-image-wrap">
                             <img src="assets/03_brand_sentiment_comparison.png" alt="Brand Sentiment Comparison">
-                            <div class="viz-overlay"><span>View Large</span></div>
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
                         </div>
                         <div class="viz-info">
-                            <h4>Brand Sentiment Comparison</h4>
-                            <p class="viz-summary">Categorized bar chart showing the comparative sentiment spread of tech and gaming giants.</p>
+                            <div class="viz-meta font-mono">COMPARISON / GROUPED</div>
+                            <h4>Industry Brand Comparison</h4>
+                            <p class="viz-summary">Comparative sentiment groupings between consumer tech and active gaming brands.</p>
                         </div>
                     </div>
                 </div>
@@ -593,8 +635,8 @@
         </main>
 
         <!-- Footer -->
-        <footer class="main-footer">
-            <p>Prodigy InfoTech Data Science Portfolio &copy; 2026. Made with vanilla HTML, CSS, and JS.</p>
+        <footer class="main-footer font-mono">
+            <p>&copy; 2026 / Data Science Internship Portfolio. Custom hand-crafted CSS & JS interface.</p>
         </footer>
     </div>
 
