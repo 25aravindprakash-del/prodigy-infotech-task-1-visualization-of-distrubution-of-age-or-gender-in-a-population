@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prodigy InfoTech - Data Science Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Gradients -->
+    <div class="bg-gradient bg-grad-1"></div>
+    <div class="bg-gradient bg-grad-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-logo">
+                <span class="logo-badge">PRODIGY</span>
+                <h1>Data Science Internship</h1>
+            </div>
+            <div class="header-subtitle">Interactive Tasks Dashboard</div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-target="task1-section" id="tab-task1">
+                <span class="tab-num">01</span>
+                <span class="tab-text">Population Distribution</span>
+            </button>
+            <button class="tab-btn" data-target="task2-section" id="tab-task2">
+                <span class="tab-num">02</span>
+                <span class="tab-text">Titanic Dataset EDA</span>
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- ================= TASK 1 SECTION ================= -->
+            <section id="task1-section" class="tab-content active">
+                <div class="intro-card glass-panel">
+                    <div class="card-badge">Task Overview</div>
+                    <h2>World Population Distribution</h2>
+                    <p class="project-desc">
+                        Creating bar charts and histograms to visualize the distribution of a categorical or continuous variable, such as the distribution of ages or genders in a population.
+                    </p>
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Dataset Source</span>
+                            <span class="meta-value">World Bank</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Total Countries</span>
+                            <span class="meta-value">217 Countries & Regions</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Primary Tooling</span>
+                            <span class="meta-value">Python, Pandas, Seaborn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h3>Visual Explorations</h3>
+                    <p>Click on any visualization to learn about its insights.</p>
+                </div>
+
+                <div class="viz-grid">
+                    <!-- Plot 1 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_countries_by_region.png', 'Distribution of Countries by Region', 'Shows the count of countries grouped by geographic regions. Europe & Central Asia and Sub-Saharan Africa lead in the total number of distinct economies in the World Bank database.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/01_countries_by_region.png" alt="Countries by Region">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Countries by Region</h4>
+                            <p class="viz-summary">Distribution of individual countries grouped by world regions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_population_histogram.png', 'World Population Distribution Histogram', 'A log-scale distribution histogram displaying the population ranges of countries in 2024. Most countries have populations clustered under 50 million, with a few outliers.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/02_population_histogram.png" alt="Population Distribution">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Population Distribution Histogram</h4>
+                            <p class="viz-summary">A continuous variable histogram showing global population spreads in 2024.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 3 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_top_countries.png', 'Top 10 Most Populous Countries', 'Highlights the 10 most populated nations in 2024. India and China lead by a massive margin, exceeding 1.4 billion people each.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/03_top_countries.png" alt="Top Countries">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Top 10 Most Populous Countries</h4>
+                            <p class="viz-summary">Bar chart showing the absolute leaders in world population in 2024.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 4 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/04_income_group_population.png', 'Population Distribution by Income Group', 'Aggregates global population by World Bank income levels. Middle-income groups (Lower-Middle and Upper-Middle) represent the largest portion of the human population.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/04_income_group_population.png" alt="Income Group Distribution">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Income Group Distribution</h4>
+                            <p class="viz-summary">Categorical breakdown of population distribution across income classifications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 5 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/05_world_population_growth.png', 'World Population Growth Trend (1960-2024)', 'Line chart documenting the steady rise of the global population from ~3 billion in 1960 to over 8 billion by 2024.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/05_world_population_growth.png" alt="Population Growth">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Global Population Growth Trend</h4>
+                            <p class="viz-summary">Historical growth curve from 1960 to 2024.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TASK 2 SECTION ================= -->
+            <section id="task2-section" class="tab-content">
+                <div class="intro-card glass-panel">
+                    <div class="card-badge">Task Overview</div>
+                    <h2>Titanic Data Cleaning & Exploratory Analysis</h2>
+                    <p class="project-desc">
+                        Cleaning the Titanic raw dataset by identifying and handling missing values, standardizing columns, and performing comprehensive EDA to reveal survival factors.
+                    </p>
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Primary Source</span>
+                            <span class="meta-value">Kaggle Titanic Dataset</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Cleaning Action</span>
+                            <span class="meta-value">100% Imputed / Formatted</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Overall Survival Rate</span>
+                            <span class="meta-value accent-text">38.38%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-green">74.2%</span>
+                        <span class="stat-lbl">Female Survival Rate</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-red">18.9%</span>
+                        <span class="stat-lbl">Male Survival Rate</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-blue">63.0%</span>
+                        <span class="stat-lbl">Class 1 Survival Rate</span>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <span class="stat-val text-orange">24.2%</span>
+                        <span class="stat-lbl">Class 3 Survival Rate</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Predictor Tool -->
+                <div class="interactive-tool-panel glass-panel">
+                    <div class="tool-header">
+                        <h3>Interactive Survival Rate Estimator</h3>
+                        <p>Select different profiles to calculate the survival likelihood based on historical patterns in the dataset.</p>
+                    </div>
+                    <div class="tool-controls">
+                        <div class="control-group">
+                            <label for="pclass-select">Passenger Class (Socioeconomic Status)</label>
+                            <select id="pclass-select" class="form-select">
+                                <option value="1">1st Class (Upper Class)</option>
+                                <option value="2">2nd Class (Middle Class)</option>
+                                <option value="3">3rd Class (Lower/Working Class)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="gender-select">Gender</label>
+                            <select id="gender-select" class="form-select">
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="age-select">Age Bracket</label>
+                            <select id="age-select" class="form-select">
+                                <option value="child">Child (0 - 14 years)</option>
+                                <option value="adult">Adult (15 - 59 years)</option>
+                                <option value="elderly">Elderly (60+ years)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="tool-result">
+                        <div class="gauge-wrap">
+                            <div class="gauge-fill" id="gauge-bar" style="width: 74%;"></div>
+                            <span class="gauge-label" id="result-rate-text">74.20%</span>
+                        </div>
+                        <div class="result-desc" id="result-desc-text">
+                            A female passenger in 1st Class has a high survival rate based on the data.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h3>Visual Explorations</h3>
+                    <p>Click on any visualization to learn about its insights.</p>
+                </div>
+
+                <div class="viz-grid">
+                    <!-- Plot 1 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/01_survival_distribution.png', 'Passenger Survival Distribution', 'Shows the total counts of passengers who died vs survived in the training dataset (549 died vs 342 survived).')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/01_survival_distribution.png" alt="Survival Distribution">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Survival Distribution</h4>
+                            <p class="viz-summary">The overall survival vs mortality counts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/02_survival_by_gender.png', 'Survival Count by Gender', 'Highlights the stark difference in survival: 233 out of 314 females survived (~74.2%), compared to only 109 out of 577 males (~18.9%).')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/02_survival_by_gender.png" alt="Survival by Gender">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Survival by Gender</h4>
+                            <p class="viz-summary">Demonstrates the strong correlation between passenger gender and survival.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 3 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/03_survival_by_class.png', 'Survival Count by Passenger Class', 'Shows class-based survival rates: First-class passengers had priority, with a 63% survival rate, while Third-class suffered heavily with only a 24.2% survival rate.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/03_survival_by_class.png" alt="Survival by Class">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Survival by Passenger Class</h4>
+                            <p class="viz-summary">Analyses survival based on ticket class (Socioeconomic status).</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 4 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/04_age_distribution.png', 'Age Distribution by Survival Status', 'This density plot details how age bands fared. Young children (0-5 years) show peaks in survival, while adults aged 18-35 experienced high mortality rates.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/04_age_distribution.png" alt="Age Distribution">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Age Distribution & Survival Density</h4>
+                            <p class="viz-summary">Density histogram detailing survival rates across age distributions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 5 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/05_correlation_heatmap.png', 'Correlation Heatmap', 'Calculates pairwise Pearson correlation. Note the negative correlation between Pclass and Survived (-0.34), showing that higher numerical class values (3rd Class) led to lower survival rates.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/05_correlation_heatmap.png" alt="Correlation Heatmap">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Numerical Correlation Matrix</h4>
+                            <p class="viz-summary">A correlation heatmap showing relationships between numerical variables.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 6 -->
+                    <div class="viz-card glass-panel" onclick="openLightbox('assets/06_fare_vs_survival.png', 'Fare Distribution Boxplot', 'Boxplot indicating that survived passengers, on average, paid higher fares than those who did not survive.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/06_fare_vs_survival.png" alt="Fare vs Survival">
+                            <div class="viz-overlay"><span>View Large</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <h4>Fare Distribution vs Survival</h4>
+                            <p class="viz-summary">Boxplot tracking ticket price and survival outcome.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>Prodigy InfoTech Data Science Portfolio &copy; 2026. Made with vanilla HTML, CSS, and JS.</p>
+        </footer>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged Plot">
+            <div class="lightbox-desc">
+                <h3 id="lightbox-title">Plot Title</h3>
+                <p id="lightbox-text">Plot Description</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
