@@ -46,6 +46,10 @@
                 <span class="tab-num">04</span>
                 <span class="tab-text">Sentiment Analysis</span>
             </button>
+            <button class="tab-btn" data-target="task5-section" id="tab-task5">
+                <span class="tab-num">05</span>
+                <span class="tab-text">Accident Patterns</span>
+            </button>
         </nav>
 
         <!-- Main Content Area -->
@@ -628,6 +632,163 @@
                             <div class="viz-meta font-mono">COMPARISON / GROUPED</div>
                             <h4>Industry Brand Comparison</h4>
                             <p class="viz-summary">Comparative sentiment groupings between consumer tech and active gaming brands.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TASK 5 SECTION ================= -->
+            <section id="task5-section" class="tab-content">
+                <div class="project-hero">
+                    <div class="hero-left">
+                        <span class="project-tag">PROJECT 05</span>
+                        <h2>Road Traffic Accident Pattern Analysis</h2>
+                        <p class="project-desc">
+                            Analyzing municipal traffic accident registries to identify correlation patterns between environmental factors (weather, road surface) and accident frequencies.
+                        </p>
+                        <div class="meta-list font-mono">
+                            <div class="meta-item">
+                                <span class="meta-label">SOURCE</span>
+                                <span class="meta-value">Road Traffic Accidents (RTA)</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">RECORDS</span>
+                                <span class="meta-value">12,316 Incidents</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">PEAK TIME</span>
+                                <span class="meta-value text-red">17:00 - 18:00 Rush Hour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Blocks -->
+                <div class="stats-row font-mono">
+                    <div class="stat-card">
+                        <span class="stat-lbl">TOTAL ACCIDENTS</span>
+                        <span class="stat-val text-blue">12,316</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-lbl">PEAK HOUR COUNT</span>
+                        <span class="stat-val text-red">1,228</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-lbl">NORMAL WEATHER SHARE</span>
+                        <span class="stat-val text-green">81.71%</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-lbl">DRY ROAD CONDITION</span>
+                        <span class="stat-val text-orange">75.84%</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Risk Assessor Widget -->
+                <div class="interactive-tool-panel">
+                    <div class="tool-header">
+                        <span class="tool-tag font-mono">RISK ENGINE</span>
+                        <h3>Traffic Accident Risk Assessor</h3>
+                        <p>Evaluate conditional safety risk index based on historical weather, time of day, and road condition factors.</p>
+                    </div>
+                    <div class="tool-body">
+                        <div class="tool-controls">
+                            <div class="control-group">
+                                <label for="weather-select">Weather Condition</label>
+                                <select id="weather-select" class="form-select">
+                                    <option value="Normal">Normal Clear Weather</option>
+                                    <option value="Raining">Raining / Wet</option>
+                                    <option value="Snowing">Snowing / Ice</option>
+                                    <option value="Fog">Fog / Poor Visibility</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="road-select">Road Surface Condition</label>
+                                <select id="road-select" class="form-select">
+                                    <option value="Dry">Dry Asphalt</option>
+                                    <option value="Wet">Wet / Damp</option>
+                                    <option value="Snow">Snow / Ice Accumulation</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="time-select">Time of Day</label>
+                                <select id="time-select" class="form-select">
+                                    <option value="morning">Morning (06:00 - 11:59)</option>
+                                    <option value="afternoon">Afternoon (12:00 - 16:59)</option>
+                                    <option value="rush">Evening Rush Hour (17:00 - 19:59)</option>
+                                    <option value="night">Night / Late Night (20:00 - 05:59)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tool-result">
+                            <div class="gauge-header font-mono">
+                                <span>RISK INDEX</span>
+                                <span id="risk-rate-text" class="text-green">Low Risk</span>
+                            </div>
+                            <div class="gauge-wrap">
+                                <div class="gauge-fill" id="risk-gauge-bar" style="width: 15%;"></div>
+                            </div>
+                            <p class="result-desc" id="risk-desc-text">
+                                Normal weather and dry road conditions present low traffic accident probability.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <h3>Visual Findings</h3>
+                    <span class="divider-line"></span>
+                </div>
+
+                <div class="viz-grid">
+                    <!-- Plot 1 -->
+                    <div class="viz-card" onclick="openLightbox('assets/01_accidents_by_hour.png', 'Accidents by Hour of Day', 'A line plot documenting accident frequency across 24 hours. Spikes heavily around evening commute hours (17:00).')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/01_accidents_by_hour.png" alt="Accidents by Hour">
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <div class="viz-meta font-mono">TIME SERIES / LINE</div>
+                            <h4>Hourly Accident Frequencies</h4>
+                            <p class="viz-summary">Accident volume counts plotted against a 24-hour daily timeline.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2 -->
+                    <div class="viz-card" onclick="openLightbox('assets/02_accidents_by_weather.png', 'Accident Count by Weather Conditions', 'Identifies that over 80% of accidents occur under normal weather, indicating driver behavior is a primary variable.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/02_accidents_by_weather.png" alt="Accidents by Weather">
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <div class="viz-meta font-mono">SEGMENTATION / BARS</div>
+                            <h4>Weather Condition Factors</h4>
+                            <p class="viz-summary">Analysis comparing accident rates under clear, raining, and poor visibility weather.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 3 -->
+                    <div class="viz-card" onclick="openLightbox('assets/03_accidents_by_road_conditions.png', 'Accidents by Road Surface Conditions', 'Details that dry road surfaces represent the vast majority of cases, reinforcing that environmental factors are secondary to driver decisions.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/03_accidents_by_road_conditions.png" alt="Accidents by Road Conditions">
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <div class="viz-meta font-mono">SEGMENTATION / BARS</div>
+                            <h4>Road Surface Conditions</h4>
+                            <p class="viz-summary">Bar plot showing accident volume across dry, wet, and icy roads.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plot 4 -->
+                    <div class="viz-card" onclick="openLightbox('assets/04_accidents_by_cause.png', 'Top Causes of Road Accidents', 'Ranks the leading accident causes. No distancing (tailgating) and failing to yield are the main contributing factors.')">
+                        <div class="viz-image-wrap">
+                            <img src="assets/04_accidents_by_cause.png" alt="Accidents by Cause">
+                            <div class="viz-overlay"><span>Expand Plot</span></div>
+                        </div>
+                        <div class="viz-info">
+                            <div class="viz-meta font-mono">RANKING / BAR CHART</div>
+                            <h4>Primary Contributing Causes</h4>
+                            <p class="viz-summary">Bar chart showing the top 10 behavioral causes of municipal road accidents.</p>
                         </div>
                     </div>
                 </div>

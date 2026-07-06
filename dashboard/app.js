@@ -30,6 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // Initialize the interactive brand sentiment explorer
     initSentimentExplorer();
+    
+    // Initialize the interactive traffic risk assessor
+    initRiskAssessor();
 });
 
 // ==========================================
@@ -349,5 +352,88 @@ function updateSentimentExplorer() {
             tweetIndicator.style.background = "#3498db";
             tweetLabel.style.color = "#3498db";
         }
+    }
+}
+
+// ==========================================
+// INTERACTIVE TRAFFIC RISK ASSESSOR
+// ==========================================
+function initRiskAssessor() {
+    const weatherSelect = document.getElementById("weather-select");
+    const roadSelect = document.getElementById("road-select");
+    const timeSelect = document.getElementById("time-select");
+
+    if (!weatherSelect || !roadSelect || !timeSelect) return;
+
+    // Attach event listeners
+    weatherSelect.addEventListener("change", calculateRisk);
+    roadSelect.addEventListener("change", calculateRisk);
+    timeSelect.addEventListener("change", calculateRisk);
+
+    // Initial calculation
+    calculateRisk();
+}
+
+function calculateRisk() {
+    const weather = document.getElementById("weather-select").value;
+    const road = document.getElementById("road-select").value;
+    const time = document.getElementById("time-select").value;
+
+    // Base values based on weather
+    let base = 10;
+    if (weather === "Raining") base = 30;
+    else if (weather === "Snowing") base = 50;
+    else if (weather === "Fog") base = 40;
+
+    // Multipliers for road surface conditions
+    let roadMod = 1.0;
+    if (road === "Wet") roadMod = 1.3;
+    else if (road === "Snow") roadMod = 1.7;
+
+    // Multipliers for time of day
+    let timeMod = 1.0;
+    if (time === "morning") timeMod = 1.1;
+    else if (time === "rush") timeMod = 1.8; // evening rush hour has massive traffic
+    else if (time === "night") timeMod = 1.4; // night has higher accident hazard
+
+    // Calculate risk percentage
+    const finalRisk = Math.min((base + 10) * roadMod * timeMod, 100.0);
+
+    const gaugeBar = document.getElementById("risk-gauge-bar");
+    const rateText = document.getElementById("risk-rate-text");
+    const descText = document.getElementById("risk-desc-text");
+
+    if (gaugeBar && rateText && descText) {
+        // Animate gauge bar width
+        gaugeBar.style.width = `${finalRisk}%`;
+
+        // Update labels and colors based on calculated risk
+        let status = "";
+        let color = "";
+
+        if (finalRisk < 25) {
+            status = "Low Risk";
+            color = "#2ecc71"; // Green
+            gaugeBar.style.background = "#2ecc71";
+            descText.textContent = "Normal conditions with dry asphalt present standard driving environments. Probability of incident is historically low.";
+        } else if (finalRisk < 50) {
+            status = "Moderate Risk";
+            color = "#3b82f6"; // Blue
+            gaugeBar.style.background = "#3b82f6";
+            descText.textContent = "Increased traffic volumes or damp road surfaces require alert driving. Exercise standard caution.";
+        } else if (finalRisk < 75) {
+            status = "High Risk";
+            color = "#f59e0b"; // Orange
+            gaugeBar.style.background = "#f59e0b";
+            descText.textContent = "Raining or night visibility combined with wet roads presents elevated hazards. Reduce speed and maintain safe distance.";
+        } else {
+            status = "Critical Risk";
+            color = "#f43f5e"; // Red
+            gaugeBar.style.background = "#f43f5e";
+            descText.textContent = "Active snow/ice and heavy rush hour traffic present critical risk factors. Avoid unnecessary travel or exercise extreme caution.";
+        }
+
+        rateText.textContent = status;
+        rateText.style.color = color;
     }
 }
